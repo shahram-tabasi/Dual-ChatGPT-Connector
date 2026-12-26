@@ -111,7 +111,22 @@ class BrowserBridge:
 
             # Require several unchanged observations so we don't return a partial answer.
             if current and stable_checks >= 3:
-                return current
+                # Avoid returning while ChatGPT is still streaming a response.
+                stop_controls = [
+                    page.locator('[data-testid="stop-button"]'),
+                    page.locator('button[aria-label*="Stop"]'),
+                    page.locator('button[aria-label*="Stop generating"]'),
+                ]
+                generating = False
+                for control in stop_controls:
+                    try:
+                        if await control.first.is_visible(timeout=250):
+                            generating = True
+                            break
+                    except Exception:
+                        continue
+                if not generating:
+                    return current
 
         raise TimeoutError(
             "Timed out waiting for a stable assistant response in account 2. "
