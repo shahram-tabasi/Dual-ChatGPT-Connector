@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "dual-chatgpt-connector": {
+      "command": "C:\\REPLACE\\WITH\\Dual-ChatGPT-Connector\\.venv\\Scripts\\python.exe",
+      "args": ["-m", "dual_chatgpt_connector"],
+      "cwd": "C:\\REPLACE\\WITH\\Dual-ChatGPT-Connector"
+    }
+  }
+}
