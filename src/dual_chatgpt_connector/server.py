@@ -55,14 +55,16 @@ async def delegate_to_account_2(prompt: str, project: str = "") -> dict:
     task_prompt = prompt
     if project.strip():
         handoff = await memory.latest_handoff(project.strip())
+        related_memory = await memory.search(project.strip(), limit=20)
         if handoff:
             task_prompt = (
-                f"PROJECT HANDOFF: {project.strip()}\\n"
-                f"Last summary: {handoff['summary']}\\n"
-                f"Decisions: {handoff['decisions']}\\n"
-                f"Next steps: {handoff['next_steps']}\\n\\n"
+                f"PROJECT HANDOFF: {project.strip()}\n"
+                f"Last summary: {handoff['summary']}\n"
+                f"Decisions: {handoff['decisions']}\n"
+                f"Next steps: {handoff['next_steps']}\n\n"
+                f"Shared memory entries: {related_memory}\n\n"
                 f"Continue from this state. Do not restart or contradict recorded decisions "
-                f"without explaining why.\\n\\nNEW TASK:\\n{prompt}"
+                f"without explaining why.\n\nNEW TASK:\n{prompt}"
             )
     try:
         answer = await bridge.send_to_account_2(task_prompt)
